@@ -67,7 +67,7 @@
   <!-- Fontes e CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="https://i.imgur.com/ne7twT3_d.webp">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -165,8 +165,9 @@
       theme: {
         extend: {
           fontFamily: {
-            display: ['Syne', 'sans-serif'],
-            body: ['DM Sans', 'sans-serif']
+            display: ['Inter', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
           }
         }
       }
@@ -175,43 +176,57 @@
 
   <style>
     :root {
-      --bg: #0a0a0a;
-      --surface: #111;
-      --card: #161616;
-      --border: #222;
-      --text: #f0f0f0;
-      --muted: #888;
-      --primary: #0b74ef;
-      --neon: #22D3EE;
+      --bg: #0a0a0c;
+      --surface: #101014;
+      --card: #16161c;
+      --border: rgba(255,255,255,0.08);
+      --text: #f5f6f7;
+      --muted: #9aa1ab;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --neon: #93b4ff;
+      --ring: rgba(59,130,246,0.22);
     }
     .light-mode {
-      --bg: #f5f7fa;
-      --surface: #fff;
-      --card: #f0f2f5;
-      --border: #dde1e7;
-      --text: #111;
-      --muted: #555;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --card: #eceef2;
+      --border: rgba(15,17,21,0.10);
+      --text: #101216;
+      --muted: #5b6470;
+      --primary: #2563eb;
+      --primary-hover: #3b82f6;
+      --neon: #1d4ed8;
+      --ring: rgba(37,99,235,0.16);
     }
 
     * { box-sizing: border-box; }
-    html { font-family: 'DM Sans', sans-serif; }
+    html { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
     body {
       background: var(--bg);
       color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
       transition: background 0.3s, color 0.3s;
     }
-    ::-webkit-scrollbar { width: 5px; }
+    ::selection { background: rgba(59,130,246,0.32); color: #fff; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 
     .grid-bg {
       background-image:
-        linear-gradient(rgba(11,116,239,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(11,116,239,0.04) 1px, transparent 1px);
-      background-size: 40px 40px;
+        linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+      background-size: 44px 44px;
     }
     .gradient-text {
-      background: linear-gradient(135deg, #0b74ef, #22D3EE);
+      background: linear-gradient(135deg, #3b82f6, #60a5fa);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -219,129 +234,123 @@
 
     /* Navbar */
     #navbar {
-      background: rgba(10,10,10,0.88);
-      backdrop-filter: blur(20px);
+      background: rgba(10,10,12,0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
       transition: all 0.3s;
     }
-    .light-mode #navbar { background: rgba(255,255,255,0.92); }
+    .light-mode #navbar { background: rgba(255,255,255,0.86); }
     .nav-link {
       position: relative;
       color: var(--muted);
-      font-family: 'Syne', sans-serif;
-      font-weight: 600;
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: 500;
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
       transition: color 0.2s;
       text-decoration: none;
+      padding: 4px 2px;
     }
     .nav-link::after {
       content: '';
       position: absolute;
-      bottom: -4px;
+      bottom: -2px;
       left: 0;
       width: 0;
       height: 2px;
-      background: linear-gradient(90deg, #0b74ef, #22D3EE);
-      transition: width 0.3s;
+      border-radius: 2px;
+      background: var(--primary);
+      transition: width 0.25s ease;
     }
-    .nav-link:hover { color: var(--neon); }
+    .nav-link:hover { color: var(--text); }
     .nav-link:hover::after { width: 100%; }
 
-    /* Hero photo */
+    /* Hero photo — anel estático, sem giro */
     .hero-photo-wrap {
       position: relative;
-      width: 156px;
-      height: 156px;
+      width: 150px;
+      height: 150px;
       margin: 0 auto;
-    }
-    .hero-photo-wrap::before {
-      content: '';
-      position: absolute;
-      inset: -4px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #0b74ef, #22D3EE);
-      z-index: 0;
-      animation: spin 8s linear infinite;
+      padding: 3px;
+      background: linear-gradient(135deg, rgba(59,130,246,0.55), rgba(96,165,250,0.12));
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 18px 50px -14px rgba(59,130,246,0.4);
     }
     .hero-photo-wrap img {
       position: relative;
-      z-index: 1;
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
       display: block;
+      border: 3px solid var(--bg);
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Cards */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      border-radius: 14px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
     }
     .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(11,116,239,0.4);
-      box-shadow: 0 20px 40px rgba(11,116,239,0.1);
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.16);
+      box-shadow: 0 14px 34px -14px rgba(0,0,0,0.5);
     }
 
     /* Buttons */
     .btn-primary {
-      background: linear-gradient(135deg, #0b74ef, #0d5fc4);
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
       color: #fff;
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      border-radius: 12px;
-      padding: 13px 26px;
+      font-weight: 600;
+      border-radius: 9px;
+      padding: 12px 24px;
       border: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: all 0.3s;
+      transition: all 0.25s;
       text-decoration: none;
       font-size: 0.9rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.3);
     }
     .btn-primary:hover {
-      box-shadow: 0 8px 30px rgba(11,116,239,0.5);
-      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -6px rgba(59,130,246,0.55);
+      transform: translateY(-1px);
+      filter: brightness(1.06);
     }
     .btn-primary:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       transform: none !important;
       cursor: not-allowed;
     }
     .btn-secondary {
-      background: transparent;
-      color: var(--neon);
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      border-radius: 12px;
-      padding: 12px 26px;
-      border: 2px solid rgba(34,211,238,0.4);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      font-weight: 600;
+      border-radius: 9px;
+      padding: 11px 24px;
+      border: 1px solid rgba(255,255,255,0.16);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: all 0.3s;
+      transition: all 0.25s;
       text-decoration: none;
       font-size: 0.9rem;
     }
     .btn-secondary:hover {
-      background: rgba(34,211,238,0.08);
-      border-color: var(--neon);
-      transform: translateY(-2px);
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(255,255,255,0.28);
+      transform: translateY(-1px);
     }
     .btn-ghost {
       background: transparent;
       color: var(--muted);
-      font-family: 'Syne', sans-serif;
-      font-weight: 600;
-      border-radius: 9px;
+      font-weight: 500;
+      border-radius: 8px;
       padding: 7px 13px;
       border: 1px solid var(--border);
       cursor: pointer;
@@ -351,16 +360,12 @@
       font-size: 0.8rem;
       transition: all 0.2s;
     }
-    .btn-ghost:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
     .btn-danger {
       background: linear-gradient(135deg, #ef4444, #dc2626);
       color: #fff;
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      border-radius: 9px;
+      font-weight: 600;
+      border-radius: 8px;
       padding: 7px 13px;
       border: none;
       cursor: pointer;
@@ -374,21 +379,22 @@
     /* Form inputs */
     .form-input {
       width: 100%;
-      background: var(--surface);
+      background: rgba(255,255,255,0.035);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 9px;
       padding: 11px 15px;
       color: var(--text);
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: 0.93rem;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
     .form-input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(11,116,239,0.15);
+      box-shadow: 0 0 0 3px var(--ring);
+      background: rgba(255,255,255,0.05);
     }
-    .form-input::placeholder { color: var(--muted); }
+    .form-input::placeholder { color: var(--muted); opacity: 0.7; }
     textarea.form-input { resize: vertical; }
 
     /* Timeline */
@@ -398,14 +404,14 @@
       top: 0;
       bottom: 0;
       width: 2px;
-      background: linear-gradient(to bottom, #0b74ef, #22D3EE, transparent);
+      background: linear-gradient(to bottom, rgba(59,130,246,0.5), rgba(59,130,246,0.08), transparent);
     }
     .timeline-dot {
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #0b74ef, #22D3EE);
-      box-shadow: 0 0 10px rgba(34,211,238,0.5);
+      background: var(--primary);
+      box-shadow: 0 0 0 4px var(--ring), 0 0 14px rgba(59,130,246,0.35);
       flex-shrink: 0;
     }
 
@@ -418,51 +424,52 @@
       width: 56px;
       height: 56px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #25D366, #1da851);
+      background: linear-gradient(135deg, #25d366, #1da851);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #fff;
       font-size: 1.45rem;
-      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      box-shadow: 0 10px 28px -8px rgba(37,211,102,0.55);
       transition: all 0.3s;
       text-decoration: none;
       cursor: grab;
       user-select: none;
     }
     #whatsapp-btn:active { cursor: grabbing; }
-    #whatsapp-btn:hover { transform: scale(1.12); }
+    #whatsapp-btn:hover { transform: scale(1.08); }
     #whatsapp-btn::before {
       content: '';
       position: absolute;
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: rgba(37,211,102,0.4);
-      animation: pulse 2s infinite;
+      background: rgba(37,211,102,0.35);
+      animation: pulse 2.4s infinite;
     }
     @keyframes pulse {
       0% { transform: scale(1); opacity: 1; }
-      100% { transform: scale(1.8); opacity: 0; }
+      100% { transform: scale(1.7); opacity: 0; }
     }
 
     /* Modais */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.82);
+      background: rgba(0,0,0,0.72);
       z-index: 10000;
       display: none;
       align-items: center;
       justify-content: center;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       padding: 16px;
     }
     .modal-bg.open { display: flex; }
     .modal-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 16px;
       padding: 30px;
       max-width: 540px;
       width: 100%;
@@ -478,9 +485,9 @@
 
     /* Post view */
     #modal-post-view .pv-box {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 16px;
       width: 100%;
       max-width: 900px;
       max-height: 92vh;
@@ -511,22 +518,23 @@
       color: var(--muted);
     }
     .post-content h2, .post-content h3 {
-      font-family: 'Syne', sans-serif;
       color: var(--text);
       margin: 1.4rem 0 0.5rem;
       font-weight: 700;
+      letter-spacing: -0.02em;
     }
     .post-content img {
       max-width: 100%;
       border-radius: 10px;
       margin: 1rem 0;
+      border: 1px solid var(--border);
     }
     .post-content ul, .post-content ol {
       margin: 1rem 0 1rem 1.5rem;
       color: var(--muted);
       line-height: 1.8;
     }
-    .post-content a { color: var(--neon); text-decoration: underline; }
+    .post-content a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
     .post-content strong { color: var(--text); }
 
     /* Comentários */
@@ -543,8 +551,7 @@
     }
     .comment:last-child { border-bottom: none; }
     .comment-name {
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text);
       font-size: 0.9rem;
     }
@@ -566,10 +573,9 @@
       top: 70px;
       right: 20px;
       color: #fff;
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
+      font-weight: 600;
       padding: 13px 18px;
-      border-radius: 12px;
+      border-radius: 10px;
       z-index: 99999;
       transform: translateX(220%);
       transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
@@ -578,6 +584,7 @@
       gap: 8px;
       font-size: 0.87rem;
       max-width: 310px;
+      box-shadow: 0 12px 32px -8px rgba(0,0,0,0.5);
     }
     #toast.show { transform: translateX(0); }
 
@@ -623,6 +630,7 @@
       height: 0;
       overflow: hidden;
       border-radius: 12px;
+      border: 1px solid var(--border);
     }
     .yt-embed iframe {
       position: absolute;
@@ -634,45 +642,50 @@
     }
 
     .skill-badge {
-      background: rgba(11,116,239,0.1);
-      border: 1px solid rgba(11,116,239,0.2);
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.25);
       color: var(--neon);
-      font-family: 'Syne', sans-serif;
       font-size: 0.74rem;
-      font-weight: 600;
+      font-weight: 500;
       padding: 5px 12px;
       border-radius: 100px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
     }
 
-    section { padding: 84px 0; }
+    section { padding: 96px 0; }
+    @media (max-width: 768px) { section { padding: 64px 0; } }
     .section-label {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--primary);
-      margin-bottom: 9px;
+      margin-bottom: 10px;
+    }
+    .section-label::before {
+      content: '// ';
+      opacity: 0.55;
     }
     .section-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1.7rem, 4vw, 2.7rem);
-      font-weight: 800;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
       color: var(--text);
-      line-height: 1.1;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
     }
+    #inicio h1 { letter-spacing: -0.03em; }
 
     .social-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
-      transition: all 0.3s;
-      background: var(--card);
+      font-size: 1.15rem;
+      transition: all 0.25s;
+      background: rgba(255,255,255,0.04);
       border: 1px solid var(--border);
       color: var(--muted);
       text-decoration: none;
@@ -681,7 +694,7 @@
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
 
     #mobile-menu {
@@ -699,46 +712,47 @@
       left: 0;
       right: 0;
       z-index: 9990;
-      background: linear-gradient(90deg, #0b74ef, #0d5fc4);
+      background: linear-gradient(90deg, #1d4ed8, #3b82f6);
       color: #fff;
       padding: 9px 20px;
       align-items: center;
       justify-content: space-between;
-      font-family: 'Syne', sans-serif;
       font-weight: 600;
       font-size: 0.82rem;
-      box-shadow: 0 -4px 20px rgba(11,116,239,0.4);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.35);
     }
 
     /* Blog cards */
     .post-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
-      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      cursor: pointer;
     }
     .post-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(11,116,239,0.4);
-      box-shadow: 0 20px 40px rgba(11,116,239,0.1);
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.16);
+      box-shadow: 0 14px 34px -14px rgba(0,0,0,0.5);
     }
+    .post-card img { display: block; }
     .post-tag {
-      background: rgba(11,116,239,0.12);
-      border: 1px solid rgba(11,116,239,0.25);
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.25);
       color: var(--neon);
       font-size: 0.68rem;
-      font-weight: 700;
+      font-weight: 600;
       padding: 3px 9px;
       border-radius: 100px;
-      font-family: 'Syne', sans-serif;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      display: inline-block;
     }
     .post-tag.video {
-      background: rgba(255,0,0,0.1);
-      border-color: rgba(255,0,0,0.25);
-      color: #ff5555;
+      background: rgba(239,68,68,0.12);
+      border-color: rgba(239,68,68,0.28);
+      color: #f87171;
     }
 
     /* Paginação */
@@ -748,9 +762,9 @@
       border: 1px solid var(--border);
       color: var(--text);
       padding: 10px 30px;
-      border-radius: 30px;
-      font-family: 'Syne', sans-serif;
+      border-radius: 9px;
       font-weight: 600;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -788,18 +802,18 @@
     /* Editor de posts */
     #post-body-editor {
       min-height: 150px;
-      background: var(--surface);
+      background: rgba(255,255,255,0.035);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 11px 15px;
       color: var(--text);
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: 0.93rem;
       outline: none;
     }
     #post-body-editor:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(11,116,239,0.15);
+      box-shadow: 0 0 0 3px var(--ring);
     }
     #post-body-editor[contenteditable]:empty::before {
       content: 'Escreva o conteúdo aqui...';
@@ -825,19 +839,19 @@
     /* Editor de textos do site */
     #ed-sobre-editor {
       min-height: 200px;
-      background: var(--surface);
+      background: rgba(255,255,255,0.035);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 11px 15px;
       color: var(--text);
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: 0.93rem;
       outline: none;
       margin-bottom: 15px;
     }
     #ed-sobre-editor:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(11,116,239,0.15);
+      box-shadow: 0 0 0 3px var(--ring);
     }
     #ed-sobre-editor[contenteditable]:empty::before {
       content: 'Escreva seu texto de apresentação...';
@@ -848,7 +862,6 @@
     .type-btn {
       padding: 8px 16px;
       border-radius: 9px;
-      font-family: 'Syne', sans-serif;
       font-weight: 600;
       font-size: 0.8rem;
       cursor: pointer;
@@ -865,11 +878,10 @@
 
     .field-label {
       font-size: 0.7rem;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--muted);
-      font-family: 'Syne', sans-serif;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       margin-bottom: 4px;
       display: block;
     }
@@ -878,19 +890,20 @@
     .product-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 24px;
-      transition: transform 0.3s;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     }
     .product-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--primary);
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.16);
+      box-shadow: 0 14px 34px -14px rgba(0,0,0,0.5);
     }
     .price-tag {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 1.8rem;
-      color: var(--neon);
+      font-weight: 700;
+      font-size: 1.9rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
       margin: 15px 0;
     }
     .stripe-badge {
@@ -906,18 +919,36 @@
       font-weight: 600;
     }
 
-    /* Light mode */
-    .light-mode .card, .light-mode .post-card { background: #fff; border-color: #e5e7eb; }
-    .light-mode .form-input, .light-mode #post-body-editor, .light-mode #ed-sobre-editor {
-      background: #f9fafb;
-      border-color: #e5e7eb;
-      color: #111;
+    /* Light mode refinamentos */
+    .light-mode .card, .light-mode .post-card, .light-mode .product-card {
+      background: #ffffff;
+      border-color: rgba(15,17,21,0.08);
     }
-    .light-mode .modal-box { background: #f5f7fa; }
-    .light-mode #modal-post-view .pv-box { background: #f5f7fa; }
-    .light-mode .pv-header { background: #fff; }
-    .light-mode .social-icon { background: #f0f2f5; border-color: #dde1e7; }
-  </style>
+    .light-mode .card:hover, .light-mode .post-card:hover, .light-mode .product-card:hover {
+      border-color: rgba(15,17,21,0.16);
+      box-shadow: 0 14px 34px -16px rgba(15,17,21,0.18);
+    }
+    .light-mode .form-input, .light-mode #post-body-editor, .light-mode #ed-sobre-editor {
+      background: #fafbfc;
+      border-color: rgba(15,17,21,0.10);
+      color: #101216;
+    }
+    .light-mode .form-input:focus, .light-mode #post-body-editor:focus, .light-mode #ed-sobre-editor:focus {
+      background: #ffffff;
+    }
+    .light-mode .btn-secondary { border-color: rgba(15,17,21,0.16); }
+    .light-mode .modal-box { background: #ffffff; }
+    .light-mode #modal-post-view .pv-box { background: #f6f7f9; }
+    .light-mode .pv-header { background: #ffffff; }
+    .light-mode .social-icon { background: #f0f2f5; border-color: rgba(15,17,21,0.10); }
+    .light-mode .grid-bg {
+      background-image:
+        linear-gradient(rgba(15,17,21,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,17,21,0.035) 1px, transparent 1px);
+    }
+    .light-mode #whatsapp-btn { box-shadow: 0 10px 28px -8px rgba(37,211,102,0.4); }
+
+</style>
 </head>
 <body id="body">
 
@@ -926,14 +957,14 @@
   <span><i class="fa-solid fa-shield-halved" style="margin-right:7px;"></i>Admin: <span id="admin-logged-email"></span></span>
   <div style="display:flex;gap:7px;flex-wrap:wrap;">
     <button onclick="openNewPostModal()" class="btn-primary" style="padding:6px 13px;font-size:.78rem;"><i class="fa-solid fa-plus"></i> Novo Post</button>
-    <button onclick="openModal('modal-panel-editor')" style="padding:6px 13px;font-size:.78rem;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:'Syne',sans-serif;font-weight:600;"><i class="fa-solid fa-sliders"></i> Editar Textos</button>
-    <button onclick="openModal('modal-experiencias')" style="padding:6px 13px;font-size:.78rem;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:'Syne',sans-serif;font-weight:600;"><i class="fa-solid fa-briefcase"></i> Experiências</button>
+    <button onclick="openModal('modal-panel-editor')" style="padding:6px 13px;font-size:.78rem;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:'Inter',sans-serif;font-weight:600;"><i class="fa-solid fa-sliders"></i> Editar Textos</button>
+    <button onclick="openModal('modal-experiencias')" style="padding:6px 13px;font-size:.78rem;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:'Inter',sans-serif;font-weight:600;"><i class="fa-solid fa-briefcase"></i> Experiências</button>
     <button onclick="doLogout()" class="btn-danger" style="padding:6px 12px;"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
   </div>
 </div>
 
 <!-- BREADCRUMB (SEO + UX — aparece em sub-seções) -->
-<nav id="seo-breadcrumb" aria-label="Você está em" style="display:none;position:fixed;top:60px;left:0;right:0;z-index:49;background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:7px 20px;font-size:12px;color:var(--muted);font-family:'Syne',sans-serif;font-weight:600;letter-spacing:.04em;">
+<nav id="seo-breadcrumb" aria-label="Você está em" style="display:none;position:fixed;top:60px;left:0;right:0;z-index:49;background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:7px 20px;font-size:12px;color:var(--muted);font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.04em;">
   <!-- preenchido pelo seoRouter -->
 </nav>
 
@@ -941,7 +972,7 @@
 <nav id="navbar" class="fixed top-0 left-0 right-0 z-50">
   <div class="max-w-6xl mx-auto px-5">
     <div style="display:flex;align-items:center;justify-content:space-between;height:60px;">
-      <a href="/" data-route="/" style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;text-decoration:none;">
+      <a href="/" data-route="/" style="font-family:'Inter',sans-serif;font-weight:800;font-size:1.05rem;text-decoration:none;">
         <span style="color:var(--text)">Wesley</span><span class="gradient-text">Teles</span>
       </a>
       <div class="hidden md:flex items-center gap-6">
@@ -984,29 +1015,29 @@
 
 <!-- HERO -->
 <section id="inicio" class="grid-bg relative overflow-hidden" style="padding-top:106px;padding-bottom:86px;">
-  <div style="position:absolute;top:8%;left:4%;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(11,116,239,.13),transparent 70%);pointer-events:none;"></div>
-  <div style="position:absolute;bottom:8%;right:4%;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.08),transparent 70%);pointer-events:none;"></div>
+  <div style="position:absolute;top:8%;left:4%;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.13),transparent 70%);pointer-events:none;"></div>
+  <div style="position:absolute;bottom:8%;right:4%;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.08),transparent 70%);pointer-events:none;"></div>
   <div class="max-w-4xl mx-auto px-5 text-center">
-    <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(11,116,239,.1);border:1px solid rgba(11,116,239,.25);border-radius:100px;padding:5px 15px;font-size:.7rem;font-weight:700;color:var(--neon);letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px;">
+    <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);border-radius:100px;padding:6px 15px;font-size:.7rem;font-weight:600;color:var(--neon);letter-spacing:.08em;text-transform:uppercase;margin-bottom:26px;backdrop-filter:blur(6px);">
       <i class="fa-solid fa-circle" style="font-size:5px;"></i><span id="st-badge">Disponível para oportunidades</span>
     </div>
     <div class="hero-photo-wrap mb-6">
       <img src="https://i.imgur.com/ne7twT3_d.webp" alt="Wesley de Sousa Teles" width="156" height="156" loading="lazy" decoding="async" />
     </div>
-    <h1 style="font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;color:var(--text);margin-bottom:12px;">
+    <h1 style="font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;color:var(--text);margin-bottom:12px;">
       <span id="st-nome">Wesley de Sousa</span><br/><span class="gradient-text" id="st-sobrenome">Teles</span>
     </h1>
     <p style="font-size:.97rem;color:var(--muted);max-width:470px;margin:0 auto 7px;line-height:1.6;" id="st-cargo">Auxiliar de Produção &amp; Técnico em Hardware e Linux</p>
-    <p style="font-size:.85rem;color:var(--primary);font-family:'Syne',sans-serif;font-weight:600;margin-bottom:5px;" id="st-subcargo">Criador de Conteúdo Tech</p>
+    <p style="font-size:.85rem;color:var(--primary);font-family:'Inter',sans-serif;font-weight:600;margin-bottom:5px;" id="st-subcargo">Criador de Conteúdo Tech</p>
     <p style="font-size:.79rem;color:var(--muted);margin-bottom:32px;"><i class="fa-solid fa-location-dot" style="color:var(--primary);margin-right:5px;"></i><span id="st-local">Pará de Minas, MG</span></p>
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
       <a href="/curriculo" data-route="/curriculo" class="btn-primary"><i class="fa-solid fa-file-lines"></i> Ver Currículo</a>
       <a href="https://www.youtube.com/@wesleytelesoficial" target="_blank" class="btn-secondary"><i class="fa-brands fa-youtube"></i> Inscreva-se no YouTube</a>
     </div>
     <div class="flex flex-wrap justify-center gap-10 mt-11" style="border-top:1px solid var(--border);padding-top:30px;">
-      <div class="text-center"><div style="font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:var(--neon);" id="st-stat1">6+</div><div style="font-size:.75rem;color:var(--muted);margin-top:1px;" id="st-stat1-label">Anos de experiência</div></div>
-      <div class="text-center"><div style="font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:var(--neon);" id="st-stat2">4</div><div style="font-size:.75rem;color:var(--muted);margin-top:1px;" id="st-stat2-label">Empresas</div></div>
-      <div class="text-center"><div style="font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:var(--neon);" id="st-stat3">∞</div><div style="font-size:.75rem;color:var(--muted);margin-top:1px;" id="st-stat3-label">Paixão por Tech</div></div>
+      <div class="text-center"><div style="font-family:'Inter',sans-serif;font-size:1.9rem;font-weight:700;color:var(--text);letter-spacing:-0.02em;" id="st-stat1">6+</div><div style="font-size:.75rem;color:var(--muted);margin-top:1px;" id="st-stat1-label">Anos de experiência</div></div>
+      <div class="text-center"><div style="font-family:'Inter',sans-serif;font-size:1.9rem;font-weight:700;color:var(--text);letter-spacing:-0.02em;" id="st-stat2">4</div><div style="font-size:.75rem;color:var(--muted);margin-top:1px;" id="st-stat2-label">Empresas</div></div>
+      <div class="text-center"><div style="font-family:'Inter',sans-serif;font-size:1.9rem;font-weight:700;color:var(--text);letter-spacing:-0.02em;" id="st-stat3">∞</div><div style="font-size:.75rem;color:var(--muted);margin-top:1px;" id="st-stat3-label">Paixão por Tech</div></div>
     </div>
   </div>
 </section>
@@ -1060,8 +1091,8 @@
       </div>
     </div>
     <div class="reveal grid md:grid-cols-2 gap-5">
-      <div class="card p-5"><div style="display:flex;align-items:center;gap:11px;margin-bottom:11px;"><div style="width:39px;height:39px;border-radius:10px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.2);display:flex;align-items:center;justify-content:center;color:var(--neon);font-size:1rem;flex-shrink:0;"><i class="fa-solid fa-certificate"></i></div><div><div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--text);font-size:.89rem;">Curso de Recursos Humanos</div><div style="color:var(--muted);font-size:.77rem;">IFRS • 2025 • 20h</div></div></div><span style="background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.2);color:var(--neon);font-size:.67rem;font-weight:700;padding:2px 9px;border-radius:100px;font-family:'Syne',sans-serif;">CERTIFICAÇÃO</span></div>
-      <div class="card p-5"><div style="display:flex;align-items:center;gap:11px;margin-bottom:11px;"><div style="width:39px;height:39px;border-radius:10px;background:rgba(11,116,239,.1);border:1px solid rgba(11,116,239,.2);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1rem;flex-shrink:0;"><i class="fa-solid fa-graduation-cap"></i></div><div><div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--text);font-size:.89rem;">Ensino Médio Completo</div><div style="color:var(--muted);font-size:.77rem;">Concluído em 2018</div></div></div><span style="background:rgba(11,116,239,.08);border:1px solid rgba(11,116,239,.2);color:var(--primary);font-size:.67rem;font-weight:700;padding:2px 9px;border-radius:100px;font-family:'Syne',sans-serif;">FORMAÇÃO</span></div>
+      <div class="card p-5"><div style="display:flex;align-items:center;gap:11px;margin-bottom:11px;"><div style="width:39px;height:39px;border-radius:10px;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.2);display:flex;align-items:center;justify-content:center;color:var(--neon);font-size:1rem;flex-shrink:0;"><i class="fa-solid fa-certificate"></i></div><div><div style="font-family:'Inter',sans-serif;font-weight:700;color:var(--text);font-size:.89rem;">Curso de Recursos Humanos</div><div style="color:var(--muted);font-size:.77rem;">IFRS • 2025 • 20h</div></div></div><span style="background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.2);color:var(--neon);font-size:.67rem;font-weight:700;padding:2px 9px;border-radius:100px;font-family:'Inter',sans-serif;">CERTIFICAÇÃO</span></div>
+      <div class="card p-5"><div style="display:flex;align-items:center;gap:11px;margin-bottom:11px;"><div style="width:39px;height:39px;border-radius:10px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1rem;flex-shrink:0;"><i class="fa-solid fa-graduation-cap"></i></div><div><div style="font-family:'Inter',sans-serif;font-weight:700;color:var(--text);font-size:.89rem;">Ensino Médio Completo</div><div style="color:var(--muted);font-size:.77rem;">Concluído em 2018</div></div></div><span style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);color:var(--primary);font-size:.67rem;font-weight:700;padding:2px 9px;border-radius:100px;font-family:'Inter',sans-serif;">FORMAÇÃO</span></div>
     </div>
   </div>
 </section>
@@ -1111,10 +1142,10 @@
     </div>
     <div class="grid md:grid-cols-2 gap-11">
       <div class="reveal">
-        <a href="/cdn-cgi/l/email-protection#82f5f5f6e7eee7f1bab2c2e5efe3ebeeace1edef" style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);color:var(--text);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='var(--neon)'" onmouseout="this.style.color='var(--text)'"><div style="width:38px;height:38px;border-radius:10px;background:rgba(11,116,239,.1);border:1px solid rgba(11,116,239,.2);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0;"><i class="fa-solid fa-envelope"></i></div><div><div style="font-size:.7rem;color:var(--muted);margin-bottom:1px;font-family:'Syne',sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;">E-mail</div><div style="font-size:.89rem;"><span class="__cf_email__" data-cfemail="04737370616861773c34446369656d682a676b69">[email&#160;protected]</span></div></div></a>
-        <a href="tel:+5537984117230" style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);color:var(--text);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='var(--neon)'" onmouseout="this.style.color='var(--text)'"><div style="width:38px;height:38px;border-radius:10px;background:rgba(11,116,239,.1);border:1px solid rgba(11,116,239,.2);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0;"><i class="fa-solid fa-phone"></i></div><div><div style="font-size:.7rem;color:var(--muted);margin-bottom:1px;font-family:'Syne',sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;">Telefone</div><div style="font-size:.89rem;">(37) 98411-7230</div></div></a>
-        <div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);"><div style="width:38px;height:38px;border-radius:10px;background:rgba(11,116,239,.1);border:1px solid rgba(11,116,239,.2);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0;"><i class="fa-solid fa-location-dot"></i></div><div><div style="font-size:.7rem;color:var(--muted);margin-bottom:1px;font-family:'Syne',sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;">Localização</div><div style="font-size:.89rem;color:var(--text);">Pará de Minas, MG</div></div></div>
-        <div style="margin-top:24px;"><p style="font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Redes Sociais</p><div style="display:flex;gap:9px;flex-wrap:wrap;"><a href="https://www.youtube.com/@wesleytelesoficial" target="_blank" class="social-icon"><i class="fa-brands fa-youtube"></i></a><a href="https://www.linkedin.com/in/wesleytelesoficial" target="_blank" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a><a href="https://www.instagram.com/wesleytelesoficial" target="_blank" class="social-icon"><i class="fa-brands fa-instagram"></i></a><a href="https://wa.me/5537984117230" target="_blank" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a></div></div>
+        <a href="/cdn-cgi/l/email-protection#82f5f5f6e7eee7f1bab2c2e5efe3ebeeace1edef" style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);color:var(--text);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='var(--neon)'" onmouseout="this.style.color='var(--text)'"><div style="width:38px;height:38px;border-radius:10px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0;"><i class="fa-solid fa-envelope"></i></div><div><div style="font-size:.7rem;color:var(--muted);margin-bottom:1px;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;">E-mail</div><div style="font-size:.89rem;"><span class="__cf_email__" data-cfemail="04737370616861773c34446369656d682a676b69">[email&#160;protected]</span></div></div></a>
+        <a href="tel:+5537984117230" style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);color:var(--text);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='var(--neon)'" onmouseout="this.style.color='var(--text)'"><div style="width:38px;height:38px;border-radius:10px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0;"><i class="fa-solid fa-phone"></i></div><div><div style="font-size:.7rem;color:var(--muted);margin-bottom:1px;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;">Telefone</div><div style="font-size:.89rem;">(37) 98411-7230</div></div></a>
+        <div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);"><div style="width:38px;height:38px;border-radius:10px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0;"><i class="fa-solid fa-location-dot"></i></div><div><div style="font-size:.7rem;color:var(--muted);margin-bottom:1px;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;">Localização</div><div style="font-size:.89rem;color:var(--text);">Pará de Minas, MG</div></div></div>
+        <div style="margin-top:24px;"><p style="font-family:'Inter',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Redes Sociais</p><div style="display:flex;gap:9px;flex-wrap:wrap;"><a href="https://www.youtube.com/@wesleytelesoficial" target="_blank" class="social-icon"><i class="fa-brands fa-youtube"></i></a><a href="https://www.linkedin.com/in/wesleytelesoficial" target="_blank" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a><a href="https://www.instagram.com/wesleytelesoficial" target="_blank" class="social-icon"><i class="fa-brands fa-instagram"></i></a><a href="https://wa.me/5537984117230" target="_blank" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a></div></div>
       </div>
       <div class="reveal">
         <form id="contact-form" onsubmit="sendContact(event)" style="display:flex;flex-direction:column;gap:12px;">
@@ -1130,9 +1161,9 @@
 </section>
 
 <!-- FOOTER -->
-<footer style="background:#0a0a0a;border-top:1px solid var(--border);padding:30px 0;text-align:center;margin-bottom:54px;">
+<footer style="background:var(--bg);border-top:1px solid var(--border);padding:30px 0;text-align:center;margin-bottom:54px;">
   <div class="max-w-6xl mx-auto px-5">
-    <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;margin-bottom:8px;"><span style="color:var(--text)">Wesley</span><span class="gradient-text">Teles</span></div>
+    <div style="font-family:'Inter',sans-serif;font-weight:800;font-size:1rem;margin-bottom:8px;"><span style="color:var(--text)">Wesley</span><span class="gradient-text">Teles</span></div>
     <p style="color:var(--muted);font-size:.78rem;" id="st-footer">© 2025 Wesley de Sousa Teles · Pará de Minas, MG</p>
   </div>
 </footer>
@@ -1146,7 +1177,7 @@
 <div id="modal-login" class="modal-bg" onclick="closeModalOutside(event,'modal-login')">
   <div class="modal-box" style="max-width:380px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
-      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:var(--text);"><i class="fa-solid fa-lock" style="color:var(--primary);margin-right:7px;"></i>Acesso Admin</div>
+      <div style="font-family:'Inter',sans-serif;font-weight:800;font-size:1.05rem;color:var(--text);"><i class="fa-solid fa-lock" style="color:var(--primary);margin-right:7px;"></i>Acesso Admin</div>
       <button onclick="closeModal('modal-login')" style="background:var(--border);border:none;width:28px;height:28px;border-radius:7px;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center;">✕</button>
     </div>
     <form onsubmit="doLogin(event)" style="display:flex;flex-direction:column;gap:11px;">
@@ -1168,15 +1199,15 @@
       </div>
       <div style="display:flex;gap:7px;align-items:center;flex-shrink:0;">
         <button onclick="copyPostUrl()" title="Copiar link"
-          style="background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:9px;padding:5px 11px;display:flex;align-items:center;gap:5px;cursor:pointer;font-size:.77rem;font-family:'Syne',sans-serif;font-weight:600;transition:all .2s;"
-          onmouseover="this.style.color='var(--neon)';this.style.borderColor='rgba(34,211,238,.5)'" onmouseout="this.style.color='var(--muted)';this.style.borderColor='var(--border)'">
+          style="background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:9px;padding:5px 11px;display:flex;align-items:center;gap:5px;cursor:pointer;font-size:.77rem;font-family:'Inter',sans-serif;font-weight:600;transition:all .2s;"
+          onmouseover="this.style.color='var(--neon)';this.style.borderColor='rgba(96,165,250,.5)'" onmouseout="this.style.color='var(--muted)';this.style.borderColor='var(--border)'">
           <i class="fa-solid fa-link"></i> Compartilhar
         </button>
-        <button id="pv-edit-btn" style="display:none;background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:9px;padding:5px 11px;align-items:center;gap:5px;cursor:pointer;font-size:.77rem;font-family:'Syne',sans-serif;font-weight:600;transition:all .2s;"
+        <button id="pv-edit-btn" style="display:none;background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:9px;padding:5px 11px;align-items:center;gap:5px;cursor:pointer;font-size:.77rem;font-family:'Inter',sans-serif;font-weight:600;transition:all .2s;"
           onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--muted)'" onclick="editCurrentPost()">
           <i class="fa-solid fa-pen"></i> Editar
         </button>
-        <button id="pv-del-btn" style="display:none;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);color:#ef4444;border-radius:9px;padding:5px 11px;align-items:center;gap:5px;cursor:pointer;font-size:.77rem;font-family:'Syne',sans-serif;font-weight:600;" onclick="deleteCurrentPost()">
+        <button id="pv-del-btn" style="display:none;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);color:#ef4444;border-radius:9px;padding:5px 11px;align-items:center;gap:5px;cursor:pointer;font-size:.77rem;font-family:'Inter',sans-serif;font-weight:600;" onclick="deleteCurrentPost()">
           <i class="fa-solid fa-trash"></i>
         </button>
         <button onclick="closePostView()" style="background:var(--border);border:none;width:30px;height:30px;border-radius:8px;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:.9rem;">✕</button>
@@ -1184,14 +1215,14 @@
     </div>
     <div class="pv-scroll" id="pv-scroll">
       <div style="max-width:700px;margin:0 auto;">
-        <h1 id="pv-title" style="font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.5rem,3.5vw,2.2rem);color:var(--text);line-height:1.2;margin-bottom:22px;"></h1>
+        <h1 id="pv-title" style="font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(1.5rem,3.5vw,2.2rem);color:var(--text);line-height:1.2;margin-bottom:22px;"></h1>
         <img id="pv-cover" style="width:100%;border-radius:14px;margin-bottom:24px;display:none;object-fit:cover;max-height:340px;" loading="lazy" decoding="async" alt="Capa do post" />
         <div id="pv-yt" style="display:none;margin-bottom:24px;"></div>
         <div id="pv-body" class="post-content"></div>
 
         <!-- SEÇÃO DE COMENTÁRIOS -->
         <div class="comment-box" id="comments-section">
-          <h3 style="font-family:'Syne',sans-serif;font-weight:700;color:var(--text);margin-bottom:15px;">Comentários</h3>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:700;color:var(--text);margin-bottom:15px;">Comentários</h3>
           <div id="comments-list"></div>
           <form id="comment-form" onsubmit="addComment(event)" style="margin-top:20px;">
             <input type="text" id="comment-name" class="form-input" placeholder="Seu nome" required style="margin-bottom:8px;">
@@ -1208,7 +1239,7 @@
 <div id="modal-post-edit" class="modal-bg" onclick="closeModalOutside(event,'modal-post-edit')">
   <div class="modal-box" style="max-width:620px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:var(--text);"><i class="fa-solid fa-pen-to-square" style="color:var(--primary);margin-right:7px;"></i><span id="post-modal-title">Novo Post</span></div>
+      <div style="font-family:'Inter',sans-serif;font-weight:800;font-size:1.05rem;color:var(--text);"><i class="fa-solid fa-pen-to-square" style="color:var(--primary);margin-right:7px;"></i><span id="post-modal-title">Novo Post</span></div>
       <button onclick="closeModal('modal-post-edit')" style="background:var(--border);border:none;width:28px;height:28px;border-radius:7px;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center;">✕</button>
     </div>
     <div style="display:flex;gap:6px;margin-bottom:14px;padding:4px;background:var(--surface);border-radius:11px;border:1px solid var(--border);">
@@ -1247,12 +1278,12 @@
 <div id="modal-panel-editor" class="modal-bg" onclick="closeModalOutside(event,'modal-panel-editor')">
   <div class="modal-box modal-wide" style="max-width:900px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
-      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:var(--text);"><i class="fa-solid fa-sliders" style="color:var(--primary);margin-right:8px;"></i>Editar Textos do Site</div>
+      <div style="font-family:'Inter',sans-serif;font-weight:800;font-size:1.05rem;color:var(--text);"><i class="fa-solid fa-sliders" style="color:var(--primary);margin-right:8px;"></i>Editar Textos do Site</div>
       <button onclick="closeModal('modal-panel-editor')" style="background:var(--border);border:none;width:28px;height:28px;border-radius:7px;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center;">✕</button>
     </div>
 
     <!-- Seção Hero -->
-    <p style="font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--primary);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);">✦ Hero</p>
+    <p style="font-family:'Inter',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--primary);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);">✦ Hero</p>
     <div class="grid md:grid-cols-2 gap-3" style="margin-bottom:16px;">
       <div><label class="field-label">Badge de status</label><input class="form-input" id="ed-badge" placeholder="Disponível para oportunidades" /></div>
       <div><label class="field-label">Nome</label><input class="form-input" id="ed-nome" placeholder="Wesley de Sousa" /></div>
@@ -1271,7 +1302,7 @@
     </div>
 
     <!-- Seção Sobre com editor formatado -->
-    <p style="font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--primary);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);">✦ Sobre Mim (com formatação)</p>
+    <p style="font-family:'Inter',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--primary);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);">✦ Sobre Mim (com formatação)</p>
     <div style="margin-bottom:22px;">
       <div class="editor-toolbar" style="display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap;">
         <button type="button" onclick="fmtSobre('bold')"><b>B</b></button>
@@ -1280,11 +1311,11 @@
         <button type="button" onclick="fmtSobre('insertUnorderedList')">• Lista</button>
         <button type="button" onclick="insertLinkSobre()">🔗 Link</button>
       </div>
-      <div id="ed-sobre-editor" contenteditable="true" style="min-height:200px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 15px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.93rem;outline:none;margin-bottom:15px;"></div>
+      <div id="ed-sobre-editor" contenteditable="true" style="min-height:200px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 15px;color:var(--text);font-family:'Inter',sans-serif;font-size:.93rem;outline:none;margin-bottom:15px;"></div>
     </div>
 
     <!-- Seções de títulos -->
-    <p style="font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--primary);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);">✦ Títulos das Seções</p>
+    <p style="font-family:'Inter',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--primary);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);">✦ Títulos das Seções</p>
     <div class="grid md:grid-cols-2 gap-3" style="margin-bottom:20px;">
       <div><label class="field-label">Sobre - label</label><input class="form-input" id="ed-sobre-label" placeholder="Quem sou eu" /></div>
       <div><label class="field-label">Sobre - título</label><input class="form-input" id="ed-sobre-title" placeholder="Sobre Mim" /></div>
@@ -1312,7 +1343,7 @@
 <div id="modal-experiencias" class="modal-bg" onclick="closeModalOutside(event,'modal-experiencias')">
   <div class="modal-box modal-wide" style="max-width:700px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
-      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:var(--text);"><i class="fa-solid fa-briefcase" style="color:var(--primary);margin-right:8px;"></i>Gerenciar Experiências</div>
+      <div style="font-family:'Inter',sans-serif;font-weight:800;font-size:1.05rem;color:var(--text);"><i class="fa-solid fa-briefcase" style="color:var(--primary);margin-right:8px;"></i>Gerenciar Experiências</div>
       <button onclick="closeModal('modal-experiencias')" style="background:var(--border);border:none;width:28px;height:28px;border-radius:7px;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center;">✕</button>
     </div>
 
@@ -1323,7 +1354,7 @@
     </div>
 
     <div style="border-top:1px solid var(--border);padding-top:20px;">
-      <h3 style="font-family:'Syne',sans-serif;font-weight:700;color:var(--text);margin-bottom:10px;">Adicionar Nova Experiência</h3>
+      <h3 style="font-family:'Inter',sans-serif;font-weight:700;color:var(--text);margin-bottom:10px;">Adicionar Nova Experiência</h3>
       <form id="exp-form" onsubmit="saveExperience(event)" style="display:flex;flex-direction:column;gap:10px;">
         <input type="hidden" id="exp-id-edit" value="">
         <div><label class="field-label">Cargo</label><input type="text" id="exp-role" class="form-input" required></div>
@@ -1341,11 +1372,11 @@
 <div id="modal-checkout" class="modal-bg" onclick="closeModalOutside(event,'modal-checkout')">
   <div class="modal-box" style="max-width:500px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
-      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--text);"><i class="fa-regular fa-credit-card" style="color:var(--primary);margin-right:8px;"></i>Finalizar Compra</div>
+      <div style="font-family:'Inter',sans-serif;font-weight:800;font-size:1.1rem;color:var(--text);"><i class="fa-regular fa-credit-card" style="color:var(--primary);margin-right:8px;"></i>Finalizar Compra</div>
       <button onclick="closeModal('modal-checkout')" style="background:var(--border);border:none;width:28px;height:28px;border-radius:7px;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center;">✕</button>
     </div>
     <div id="checkout-product-info" style="margin-bottom:20px;padding:15px;background:var(--surface);border-radius:12px;border:1px solid var(--border);">
-      <h3 id="checkout-product-title" style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text);margin-bottom:5px;"></h3>
+      <h3 id="checkout-product-title" style="font-family:'Inter',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text);margin-bottom:5px;"></h3>
       <p id="checkout-product-price" style="font-size:1.4rem;font-weight:800;color:var(--neon);"></p>
     </div>
     <form id="checkout-form" onsubmit="processCheckout(event)">
@@ -1367,9 +1398,9 @@
 
 <!-- ==================== JAVASCRIPT ==================== -->
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-  // Inicializar Stripe
-  const stripe = Stripe('pk_test_TYooMQauvdEDq54NiTphI7jx'); // Chave pública de teste
-  const elements = stripe.elements();
+  // Inicializar Stripe (com guarda: se o CDN falhar, o resto do site continua funcionando)
+  const stripe = (typeof Stripe !== 'undefined') ? Stripe('pk_test_TYooMQauvdEDq54NiTphI7jx') : null; // Chave pública de teste
+  const elements = stripe ? stripe.elements() : null;
   let cardElement = null;
 
   // Variáveis globais
@@ -1408,13 +1439,13 @@
     if (!t) return;
     const msgSpan = document.getElementById('toast-msg');
     if (msgSpan) msgSpan.textContent = msg;
-    t.style.background = isError ? 'linear-gradient(135deg,#ef4444,#dc2626)' : 'linear-gradient(135deg,#0b74ef,#22D3EE)';
+    t.style.background = isError ? 'linear-gradient(135deg,#ef4444,#dc2626)' : 'linear-gradient(135deg,#3b82f6,#2563eb)';
     t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 5000);
   }
 
   function launchConfetti() {
-    const colors = ['#0b74ef','#22D3EE','#f97316','#22c55e','#f59e0b','#ec4899','#fff'];
+    const colors = ['#3b82f6','#60a5fa','#f97316','#22c55e','#f59e0b','#ec4899','#f5f6f7'];
     for (let i = 0; i < 65; i++) {
       const el = document.createElement('div');
       el.className = 'confetti-piece';
@@ -1684,7 +1715,7 @@
       ? `<div style="position:relative;padding-bottom:52%;background:#000;overflow:hidden;"><img src="https://img.youtube.com/vi/${p.ytId}/mqdefault.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82;" loading="lazy" decoding="async"/><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;"><div style="width:50px;height:50px;background:rgba(255,0,0,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-play" style="color:#fff;font-size:1rem;margin-left:3px;"></i></div></div></div>`
       : (p.image ? `<img src="${p.image}" style="width:100%;height:175px;object-fit:cover;" loading="lazy" decoding="async" onerror="this.style.display='none'"/>` : '');
     const tagLabel = isVideo ? `<i class="fa-brands fa-youtube" style="margin-right:4px;"></i>${p.tag || 'YouTube'}` : (p.tag || 'Tech');
-    card.innerHTML = `${thumb}<div style="padding:17px;"><span class="post-tag${isVideo ? ' video' : ''}">${tagLabel}</span><h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);margin:8px 0 6px;line-height:1.3;">${p.title}</h3><p style="color:var(--muted);font-size:.78rem;margin-bottom:11px;">${date}</p>${isVideo && p.desc ? `<p style="color:var(--muted);font-size:.81rem;margin-bottom:11px;line-height:1.5;">${p.desc.substring(0, 100)}${p.desc.length > 100 ? '...' : ''}</p>` : ''}<div style="display:flex;gap:6px;flex-wrap:wrap;"><button onclick="openPostView('${p.id}')" class="btn-primary" style="padding:7px 12px;font-size:.79rem;flex:1;justify-content:center;">${isVideo ? '<i class="fa-solid fa-play"></i> Assistir' : '<i class="fa-solid fa-eye"></i> Ler post'}</button>${window._adminUser ? `<button onclick="editPost('${p.id}');event.stopPropagation();" class="btn-secondary" style="padding:6px 10px;font-size:.79rem;"><i class="fa-solid fa-pen"></i></button><button onclick="confirmDeletePost('${p.id}');event.stopPropagation();" class="btn-danger" style="padding:6px 10px;font-size:.79rem;"><i class="fa-solid fa-trash"></i></button>` : ''}</div></div>`;
+    card.innerHTML = `${thumb}<div style="padding:17px;"><span class="post-tag${isVideo ? ' video' : ''}">${tagLabel}</span><h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);margin:8px 0 6px;line-height:1.3;">${p.title}</h3><p style="color:var(--muted);font-size:.78rem;margin-bottom:11px;">${date}</p>${isVideo && p.desc ? `<p style="color:var(--muted);font-size:.81rem;margin-bottom:11px;line-height:1.5;">${p.desc.substring(0, 100)}${p.desc.length > 100 ? '...' : ''}</p>` : ''}<div style="display:flex;gap:6px;flex-wrap:wrap;"><button onclick="openPostView('${p.id}')" class="btn-primary" style="padding:7px 12px;font-size:.79rem;flex:1;justify-content:center;">${isVideo ? '<i class="fa-solid fa-play"></i> Assistir' : '<i class="fa-solid fa-eye"></i> Ler post'}</button>${window._adminUser ? `<button onclick="editPost('${p.id}');event.stopPropagation();" class="btn-secondary" style="padding:6px 10px;font-size:.79rem;"><i class="fa-solid fa-pen"></i></button><button onclick="confirmDeletePost('${p.id}');event.stopPropagation();" class="btn-danger" style="padding:6px 10px;font-size:.79rem;"><i class="fa-solid fa-trash"></i></button>` : ''}</div></div>`;
     grid.appendChild(card);
     setTimeout(() => card.classList.add('visible'), 80);
     revObs.observe(card);
@@ -1698,7 +1729,7 @@
     card.innerHTML = `
       <div class="yt-embed"><iframe src="https://www.youtube.com/embed/${p.ytId}" title="${p.title}" allowfullscreen loading="lazy"></iframe></div>
       <div class="p-5">
-        <h3 style="font-family:'Syne',sans-serif;font-weight:700;color:var(--text);margin-bottom:4px;">${p.title}</h3>
+        <h3 style="font-family:'Inter',sans-serif;font-weight:700;color:var(--text);margin-bottom:4px;">${p.title}</h3>
         <p style="color:var(--muted);font-size:.84rem;margin-bottom:8px;">${p.desc || ''}</p>
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="color:var(--muted);font-size:.7rem;">${date}</span>
@@ -1844,10 +1875,10 @@
             <div class="card p-5 flex-1">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;margin-bottom:5px;">
                 <div>
-                  <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.97rem;color:var(--text);">${exp.role}</h3>
+                  <h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:.97rem;color:var(--text);">${exp.role}</h3>
                   <p style="color:var(--primary);font-size:.85rem;font-weight:600;margin-top:2px;">${exp.company}</p>
                 </div>
-                <span style="background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);color:var(--neon);font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:100px;font-family:'Syne',sans-serif;white-space:nowrap;">${exp.period}</span>
+                <span style="background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.3);color:var(--neon);font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:100px;font-family:'Inter',sans-serif;white-space:nowrap;">${exp.period}</span>
               </div>
               <p style="color:var(--muted);font-size:.85rem;line-height:1.6;">${exp.description}</p>
             </div>
@@ -1875,7 +1906,7 @@
       return;
     }
 
-    let html = '<h3 style="font-family:\'Syne\',sans-serif;font-weight:700;color:var(--text);margin-bottom:10px;">Experiências existentes</h3>';
+    let html = '<h3 style="font-family:\'Inter\',sans-serif;font-weight:700;color:var(--text);margin-bottom:10px;">Experiências existentes</h3>';
     experiences.forEach((exp, index) => {
       html += `
         <div class="exp-item">
@@ -2281,7 +2312,7 @@
       card.className = 'product-card reveal';
       card.innerHTML = `
         <div style="font-size:2rem;color:var(--primary);margin-bottom:10px;"><i class="fa-solid fa-box-open"></i></div>
-        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text);">${product.name}</h3>
+        <h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text);">${product.name}</h3>
         <p style="color:var(--muted);font-size:.85rem;margin:8px 0;">${product.description}</p>
         <div class="price-tag">R$ ${(product.price / 100).toFixed(2)}</div>
         <button onclick="openCheckout('${product.id}')" class="btn-primary" style="width:100%;justify-content:center;"><i class="fa-regular fa-credit-card"></i> Comprar agora</button>
@@ -2299,6 +2330,10 @@
     const priceEl = document.getElementById('checkout-product-price');
     if (titleEl) titleEl.textContent = _currentProduct.name;
     if (priceEl) priceEl.textContent = `R$ ${(_currentProduct.price / 100).toFixed(2)}`;
+    if (!stripe || !elements) {
+      showToast('Pagamento indisponível no momento. Recarregue a página.', true);
+      return;
+    }
     if (!cardElement) {
       cardElement = elements.create('card', { style: { base: { fontSize: '16px', color: '#424770', '::placeholder': { color: '#aab7c4' } } } });
       cardElement.mount('#card-element');
