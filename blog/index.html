@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- SEO: títulos e descrições são atualizados por rota via JS -->
-  <title id="page-title">Wesley Teles | Técnico em Hardware & Linux | Criador de Conteúdo Tech</title>
-  <meta name="description" id="meta-description" content="Wesley de Sousa Teles — Técnico em Hardware e Linux, Criador de Conteúdo Tech em Pará de Minas, MG. Blog, currículo, vídeos e contato." />
+  <title id="page-title">Wesley Teles | Técnico em Hardware | Criador de Conteúdo Tech</title>
+  <meta name="description" id="meta-description" content="Wesley de Sousa Teles — Técnico em Hardware, Criador de Conteúdo Tech em Pará de Minas, MG. Blog, currículo, vídeos e contato." />
   <meta name="author" content="Wesley de Sousa Teles" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" id="meta-canonical" href="https://www.wesleytelesoficial.com.br/" />
@@ -17,7 +17,7 @@
   <!-- Open Graph -->
   <meta property="og:type" id="og-type" content="website" />
   <meta property="og:url" id="og-url" content="https://www.wesleytelesoficial.com.br/" />
-  <meta property="og:title" id="og-title" content="Wesley Teles | Técnico em Hardware & Linux" />
+  <meta property="og:title" id="og-title" content="Wesley Teles | Técnico em Hardware" />
   <meta property="og:description" id="og-description" content="Blog de tech, currículo, vídeos e infoprodutos de Wesley Teles." />
   <meta property="og:image" content="https://i.imgur.com/ne7twT3_d.webp" />
   <meta property="og:locale" content="pt_BR" />
@@ -25,7 +25,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" id="tw-title" content="Wesley Teles | Técnico em Hardware & Linux" />
+  <meta name="twitter:title" id="tw-title" content="Wesley Teles | Técnico em Hardware" />
   <meta name="twitter:description" id="tw-description" content="Blog de tech, currículo, vídeos e infoprodutos de Wesley Teles." />
   <meta name="twitter:image" content="https://i.imgur.com/ne7twT3_d.webp" />
 
@@ -37,8 +37,8 @@
     "name": "Wesley de Sousa Teles",
     "url": "https://www.wesleytelesoficial.com.br",
     "image": "https://i.imgur.com/ne7twT3_d.webp",
-    "jobTitle": "Técnico em Hardware e Linux",
-    "description": "Criador de Conteúdo Tech, especialista em Hardware PC e Linux",
+    "jobTitle": "Técnico em Hardware",
+    "description": "Criador de Conteúdo Tech, especialista em Hardware PC",
     "address": { "@type": "PostalAddress", "addressLocality": "Pará de Minas", "addressRegion": "MG", "addressCountry": "BR" },
     "sameAs": ["https://www.youtube.com/@wesleytelesoficial", "https://www.linkedin.com/in/wesleytelesoficial", "https://www.instagram.com/wesleytelesoficial"]
   }
@@ -948,6 +948,73 @@
     }
     .light-mode #whatsapp-btn { box-shadow: 0 10px 28px -8px rgba(37,211,102,0.4); }
 
+    /* ============ MODERN V2 — melhorias visuais ============ */
+    /* Orbes de aurora flutuantes no hero */
+    #inicio > div:nth-child(1) { animation: auroraFloat 16s ease-in-out infinite alternate; }
+    #inicio > div:nth-child(2) { animation: auroraFloat 20s ease-in-out infinite alternate-reverse; }
+    @keyframes auroraFloat {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(26px, -18px) scale(1.12); }
+      100% { transform: translate(-18px, 14px) scale(0.94); }
+    }
+    /* Grid do hero com fade suave nas bordas */
+    .grid-bg {
+      -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, #000 35%, transparent 78%);
+      mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, #000 35%, transparent 78%);
+    }
+    /* Texto gradiente com brilho animado */
+    .gradient-text {
+      background: linear-gradient(120deg, #60a5fa, #3b82f6 30%, #8b5cf6 55%, #60a5fa 80%);
+      background-size: 220% auto;
+      animation: gradientShift 7s ease infinite;
+    }
+    @keyframes gradientShift { 0% { background-position: 0% center; } 100% { background-position: 220% center; } }
+    /* Foto do hero: brilho pulsante (sem giro) */
+    .hero-photo-wrap { animation: glowPulse 4.5s ease-in-out infinite; }
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 18px 50px -14px rgba(59,130,246,0.40); }
+      50%      { box-shadow: 0 0 0 1px rgba(96,165,250,0.25), 0 18px 64px -12px rgba(59,130,246,0.62); }
+    }
+    /* Cards: borda gradiente + elevação no hover */
+    .card, .post-card, .product-card { position: relative; }
+    .card::before, .post-card::before, .product-card::before {
+      content: '';
+      position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+      background: linear-gradient(135deg, rgba(96,165,250,0.6), transparent 38%, transparent 62%, rgba(139,92,246,0.45));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+    }
+    .card:hover::before, .post-card:hover::before, .product-card:hover::before { opacity: 1; }
+    .card:hover, .post-card:hover, .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px -16px rgba(0,0,0,0.55);
+    }
+    /* Botão primário: brilho deslizante no hover */
+    .btn-primary { position: relative; overflow: hidden; }
+    .btn-primary::after {
+      content: ''; position: absolute; top: 0; left: -80%; width: 45%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-20deg); transition: left 0.55s ease;
+    }
+    .btn-primary:hover::after { left: 135%; }
+    /* Scrollbar com gradiente */
+    ::-webkit-scrollbar { width: 9px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #3b82f6, #1d4ed8); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #60a5fa, #3b82f6); }
+    .light-mode ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #2563eb, #1e40af); }
+    /* Links de navegação: brilho suave */
+    .nav-link:hover { text-shadow: 0 0 18px rgba(96,165,250,0.45); }
+    /* Timeline mais viva */
+    .timeline-dot { transition: transform 0.25s; }
+    .timeline-item:hover .timeline-dot { transform: scale(1.35); }
+    /* Respeitar preferência por menos movimento */
+    @media (prefers-reduced-motion: reduce) {
+      #inicio > div:nth-child(1), #inicio > div:nth-child(2),
+      .gradient-text, .hero-photo-wrap { animation: none; }
+      .btn-primary::after { display: none; }
+    }
+
 </style>
 </head>
 <body id="body">
@@ -1027,7 +1094,7 @@
     <h1 style="font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;color:var(--text);margin-bottom:12px;">
       <span id="st-nome">Wesley de Sousa</span><br/><span class="gradient-text" id="st-sobrenome">Teles</span>
     </h1>
-    <p style="font-size:.97rem;color:var(--muted);max-width:470px;margin:0 auto 7px;line-height:1.6;" id="st-cargo">Auxiliar de Produção &amp; Técnico em Hardware e Linux</p>
+    <p style="font-size:.97rem;color:var(--muted);max-width:470px;margin:0 auto 7px;line-height:1.6;" id="st-cargo">Auxiliar de Produção &amp; Técnico em Hardware</p>
     <p style="font-size:.85rem;color:var(--primary);font-family:'Inter',sans-serif;font-weight:600;margin-bottom:5px;" id="st-subcargo">Criador de Conteúdo Tech</p>
     <p style="font-size:.79rem;color:var(--muted);margin-bottom:32px;"><i class="fa-solid fa-location-dot" style="color:var(--primary);margin-right:5px;"></i><span id="st-local">Pará de Minas, MG</span></p>
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -1052,7 +1119,7 @@
     <!-- Somente o texto de apresentação, sem os cards de habilidades -->
     <div class="reveal max-w-3xl mx-auto">
       <div id="st-sobre" style="font-size:1.02rem;line-height:1.9;color:var(--muted);text-align:center;">
-        Profissional com sólida experiência em processos produtivos e industriais, com histórico comprovado de pontualidade e trabalho em equipe na <strong style="color:var(--text);">Ferguminas</strong> e <strong style="color:var(--text);">Léo Computadores</strong>. Diferencio-me pelo forte interesse e conhecimento autodidata em Tecnologia (Hardware, Linux e Lógica de Programação), o que facilita a adaptação a sistemas modernos e operação de painéis digitais. Gosto também de trabalhar com atendimento ao público, de conhecer novas pessoas e receber dessas pessoas novos aprendizados e também transmitir conhecimentos.
+        Profissional com sólida experiência em processos produtivos e industriais, com histórico comprovado de pontualidade e trabalho em equipe na <strong style="color:var(--text);">Ferguminas</strong> e <strong style="color:var(--text);">Léo Computadores</strong>. Diferencio-me pelo forte interesse e conhecimento autodidata em Tecnologia (Hardware e Lógica de Programação), o que facilita a adaptação a sistemas modernos e operação de painéis digitais. Gosto também de trabalhar com atendimento ao público, de conhecer novas pessoas e receber dessas pessoas novos aprendizados e também transmitir conhecimentos.
       </div>
     </div>
   </div>
@@ -1249,7 +1316,7 @@
     <form onsubmit="savePost(event)" style="display:flex;flex-direction:column;gap:11px;">
       <input type="hidden" id="post-id-edit" /><input type="hidden" id="post-type" value="article" />
       <div><label class="field-label">Título *</label><input type="text" id="post-title" class="form-input" placeholder="Título do post" required /></div>
-      <div><label class="field-label">Tag / Categoria</label><input type="text" id="post-tag" class="form-input" placeholder="Ex: Linux, Hardware, Tutorial" /></div>
+      <div><label class="field-label">Tag / Categoria</label><input type="text" id="post-tag" class="form-input" placeholder="Ex: Hardware, Tutorial, Reviews" /></div>
       <div id="yt-field" style="display:none;"><label class="field-label">ID ou URL do Vídeo *</label><input type="text" id="post-yt-url" class="form-input" placeholder="Ex: Ha-dZMCILk0 ou https://youtube.com/watch?v=..." /><p style="color:var(--muted);font-size:.74rem;margin-top:3px;">Cole o link completo ou só o ID</p></div>
       <div id="img-field"><label class="field-label">Imagem de capa (URL)</label><input type="url" id="post-image" class="form-input" placeholder="https://..." /></div>
       <div id="body-field">
@@ -1415,7 +1482,6 @@
 
   // Produtos da loja (mock)
   const products = [
-    { id: 'linux-course', name: 'Curso de Linux para Iniciantes', price: 9700, description: 'Aprenda Linux do zero' },
     { id: 'pc-guide', name: 'Guia de Montagem de PC', price: 6700, description: 'Monte seu PC passo a passo' },
     { id: 'whatsapp-package', name: 'Pacote WhatsApp GB', price: 4700, description: 'Tudo sobre WhatsApp GB' },
     { id: 'smartphone-review', name: 'Review de Smartphones', price: 3700, description: 'Reviews completos' }
@@ -2072,7 +2138,7 @@
       badge: val('ed-badge') || 'Disponível para oportunidades',
       nome: val('ed-nome') || 'Wesley de Sousa',
       sobrenome: val('ed-sobrenome') || 'Teles',
-      cargo: val('ed-cargo') || 'Auxiliar de Produção & Técnico em Hardware e Linux',
+      cargo: val('ed-cargo') || 'Auxiliar de Produção & Técnico em Hardware',
       subcargo: val('ed-subcargo') || 'Criador de Conteúdo Tech',
       local: val('ed-local') || 'Pará de Minas, MG',
       stat1: val('ed-stat1') || '6+', stat1Label: val('ed-stat1l') || 'Anos de experiência',
@@ -2500,30 +2566,30 @@
 
   const ROUTES = {
     '/': {
-      title: 'Wesley Teles | Técnico em Hardware & Linux | Criador de Conteúdo Tech',
-      description: 'Wesley de Sousa Teles — Técnico em Hardware e Linux, Criador de Conteúdo Tech em Pará de Minas, MG. Blog, currículo, vídeos e contato.',
-      og: { type: 'website', title: 'Wesley Teles | Técnico em Hardware & Linux', description: 'Blog de tech, currículo, vídeos e infoprodutos de Wesley Teles.' },
+      title: 'Wesley Teles | Técnico em Hardware | Criador de Conteúdo Tech',
+      description: 'Wesley de Sousa Teles — Técnico em Hardware, Criador de Conteúdo Tech em Pará de Minas, MG. Blog, currículo, vídeos e contato.',
+      og: { type: 'website', title: 'Wesley Teles | Técnico em Hardware', description: 'Blog de tech, currículo, vídeos e infoprodutos de Wesley Teles.' },
       breadcrumbs: [],
       scrollTarget: '#inicio',
       ldJson: null,
     },
     '/sobre': {
-      title: 'Sobre Mim – Wesley Teles | Hardware, Linux e Tech',
-      description: 'Conheça Wesley Teles: técnico em Hardware e Linux, criador de conteúdo tech em Pará de Minas, MG. Formação, habilidades e trajetória profissional.',
+      title: 'Sobre Mim – Wesley Teles | Hardware e Tech',
+      description: 'Conheça Wesley Teles: técnico em Hardware, criador de conteúdo tech em Pará de Minas, MG. Formação, habilidades e trajetória profissional.',
       og: { type: 'profile', title: 'Sobre Wesley Teles', description: 'Habilidades, trajetória e experiências de Wesley de Sousa Teles.' },
       breadcrumbs: [{ name: 'Sobre', url: '/sobre' }],
       scrollTarget: '#sobre',
     },
     '/blog': {
       title: 'Blog Tech – Wesley Teles | Dicas, Tutoriais e Reviews',
-      description: 'Artigos, tutoriais e reviews de hardware, Linux e tecnologia por Wesley Teles. Conteúdo prático para entusiastas de tech.',
-      og: { type: 'website', title: 'Blog Tech – Wesley Teles', description: 'Dicas, tutoriais e reviews de hardware e Linux.' },
+      description: 'Artigos, tutoriais e reviews de hardware e tecnologia por Wesley Teles. Conteúdo prático para entusiastas de tech.',
+      og: { type: 'website', title: 'Blog Tech – Wesley Teles', description: 'Dicas, tutoriais e reviews de hardware.' },
       breadcrumbs: [{ name: 'Blog', url: '/blog' }],
       scrollTarget: '#blog',
       ldJson: {
         '@context': 'https://schema.org', '@type': 'Blog',
         'name': 'Blog Tech – Wesley Teles', 'url': BASE + '/blog',
-        'description': 'Artigos, tutoriais e reviews de hardware, Linux e tecnologia.',
+        'description': 'Artigos, tutoriais e reviews de hardware e tecnologia.',
         'inLanguage': 'pt-BR',
         'author': { '@type': 'Person', 'name': 'Wesley de Sousa Teles', 'url': BASE }
       },
@@ -2537,21 +2603,21 @@
     },
     '/youtube': {
       title: 'YouTube – Wesley Teles Oficial | Canal de Tech',
-      description: 'Vídeos do canal @wesleytelesoficial no YouTube: tutoriais, reviews de hardware e Linux. Inscreva-se e acompanhe os lançamentos.',
+      description: 'Vídeos do canal @wesleytelesoficial no YouTube: tutoriais, reviews de hardware. Inscreva-se e acompanhe os lançamentos.',
       og: { type: 'website', title: 'Canal YouTube – Wesley Teles Oficial', description: 'Tutoriais, reviews e dicas tech em vídeo.' },
       breadcrumbs: [{ name: 'YouTube', url: '/youtube' }],
       scrollTarget: '#youtube',
     },
     '/loja': {
       title: 'Loja de Infoprodutos – Wesley Teles | Cursos e Ebooks Tech',
-      description: 'Infoprodutos digitais de Wesley Teles sobre hardware, Linux e tecnologia. Pagamento seguro via Stripe. Cursos, guias e muito mais.',
-      og: { type: 'website', title: 'Loja – Infoprodutos de Tech por Wesley Teles', description: 'Ebooks e produtos digitais sobre hardware, Linux e tech.' },
+      description: 'Infoprodutos digitais de Wesley Teles sobre hardware e tecnologia. Pagamento seguro via Stripe. Cursos, guias e muito mais.',
+      og: { type: 'website', title: 'Loja – Infoprodutos de Tech por Wesley Teles', description: 'Ebooks e produtos digitais sobre hardware e tech.' },
       breadcrumbs: [{ name: 'Loja', url: '/loja' }],
       scrollTarget: '#loja',
       ldJson: {
         '@context': 'https://schema.org', '@type': 'Store',
         'name': 'Loja Wesley Teles', 'url': BASE + '/loja',
-        'description': 'Infoprodutos digitais sobre hardware, Linux e tecnologia.',
+        'description': 'Infoprodutos digitais sobre hardware e tecnologia.',
         'seller': { '@type': 'Person', 'name': 'Wesley de Sousa Teles', 'url': BASE }
       },
     },
